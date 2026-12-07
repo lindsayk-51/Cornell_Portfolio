@@ -5,6 +5,4 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I am a mechanical engineering student at Cornell University graduating in 2029. I am on the mechanical subteam of Cornell Autoboat, and am working on waterproofing the thruster mounts and manufacturing the boat. 
