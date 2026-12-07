@@ -61,11 +61,11 @@ block-beta
 
 |State|Pressure| Temperature or Phase Description|Enthalpy| Entropy, Specific Volume, or Quality if Required
 |:----|:-------|:--------------------------------|:-------|:----------------------|:------------------------------|:---------------------|
-|State 1: Evaporator Output| 3.73 bar| T = 5°C | $\text{h}_1 = 366.52 \frac{\text{kJ}}{\text{kg}}$| $\text{s}_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$, $\text{v}_1 = 0.0482 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$|
-|State 2s: Ideal Compressor Output| 13.02 bar| Saturated liquid| $\text{h}_\text{2s} = 388.59 \frac{\text{kJ}}{\text{kg}}$ | $\text{s}_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$|
-|State 2: Actual Compressor Output| 13.02 bar| Saturated liquid | $\text{h}_2 = 395.94 \frac{\text{kJ}}{\text{kg}}$
-|State 3: Condenser Output| 13.02 bar | T = 5°C |  $\text{h}_3 = 269.85 \frac{\text{kJ}}{\text{kg}}$| 
-|State 4: Expansion Valve Output| 3.73 bar | Saturated liquid | $\text{h}_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$| x = 0.396|
+|State 1: Evaporator Output| 3.73 bar| T = 5°C | $\text{h}_1 = 366.52 \frac{\text{kJ}}{\text{kg}}$| $\text{s}_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$, $\text{v}_1 = 0.0482 \frac{\text{m^3}}{\text{kg}}$|
+|State 2s: Ideal Compressor Output| 13.02 bar| Two-phase mixture| $\text{h}_\text{2s} = 388.59 \frac{\text{kJ}}{\text{kg}}$ | $\text{s}_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$|
+|State 2: Actual Compressor Output| 13.02 bar| Two-phase mixture | $\text{h}_2 = 395.94 \frac{\text{kJ}}{\text{kg}}$
+|State 3: Condenser Output| 13.02 bar | T = 50°C |  $\text{h}_3 = 269.85 \frac{\text{kJ}}{\text{kg}}$| 
+|State 4: Expansion Valve Output| 3.73 bar | Two-phase mixture | $\text{h}_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$| x = 0.396|
 
 ## R-1234yf State Table Calculations
 For data that was not pulled directly from the provided R-1234yf tables
@@ -107,21 +107,27 @@ $$COP_r = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.5}{1.98} = 3.29$$
 $$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.5 + 1.98 = 8.48 kW$$
 
 ##### Compressor Inlet Volume Flow
-$$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}{s} = 11.66 \frac{m^3}{s}$$
+$$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^3}{s} = 11.66 \frac{m^3}{h}$$
 
 # Summary Table and Numerical Comparisons
 
-| Quantity| R-134a Result | R-1233yf Result | Numerical Difference | Percentage Difference|
+| Quantity| R-134a Result | R-1234yf Result | Numerical Difference | Percentage Difference|
 |---------|---------------|-----------------|----------------------|----------------------|
-| Evaporator pressure (bar absolute) | 3.626 | 3.73 | 0.104 increase | 2.86%|
-| Condenser pressure (bar absolute) | 13.189 | 13.02 | 0.169 decrease | 1.29%
-| Refrigeration effect ($$\frac{\text{kJ}}{\text{kg}}$$) | 129.20 | 96.67 | 32.53 decrease | 28.8%|
-| Refrigerant mass flow rate ($$\frac{\text{kg}}{\text{s}}$$) | 0.05031 | 0.0672 | 0.0169 increase | 28.7%|
-| Compressor discharge enthalpy ($$\frac{\text{kJ}}{\text{kg}}$$) | 286.22 | 395.94 | 109.72 increase | 32.2%|
-| Compressor power (kW) | 1.79 | 1.98 | 0.19 increase | 10.1%|
-| Cooling COP | 3.63 | 3.29 | 0.34 decrease | 9.83%|
-| Condenser heat rejection (kW) | 8.29 | 8.48 | 0.19 increase | 2.27%|
-| Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | 13.5%|
-| Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | 4.21%|
+| Evaporator pressure (bar absolute) | 3.626 | 3.73 | 0.104 increase | +2.83%|
+| Condenser pressure (bar absolute) | 13.189 | 13.02 | 0.169 decrease | -1.29%
+| Refrigeration effect ($$\frac{\text{kJ}}{\text{kg}}$$) | 129.20 | 96.67 | 32.53 decrease | -28.8%|
+| Refrigerant mass flow rate ($$\frac{\text{kg}}{\text{s}}$$) | 0.05031 | 0.0672 | 0.0169 increase | +28.7%|
+| Compressor discharge enthalpy ($$\frac{\text{kJ}}{\text{kg}}$$) | 286.22 | 395.94 | 109.72 increase | +32.2%|
+| Compressor power (kW) | 1.79 | 1.98 | 0.19 increase | +10.1%|
+| Cooling COP | 3.63 | 3.29 | 0.34 decrease | -9.83%|
+| Condenser heat rejection (kW) | 8.29 | 8.48 | 0.19 increase | +2.27%|
+| Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | +13.5%|
+| Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | -4.21%|
+
+##### Compressor Displacement Change to Keep Same Cooling Capacity
+Assuming compressor speed and volumetric efficiency remain unchanged:<br>
+Compressor displacement is $$\dot{V}_1 = \eta_v \cdot V_d \cdot N$$ <br>
+The ratio between the refrigerants is $$\frac{V_{d, yf}}{V_{d,134a}} = \frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}} = \frac{11.66}{10.19} = 1.14$$ <br>
+So the compressor displacement must increase by a factor of 1.14 to keep the same cooling capacity
 
 # Changes Required to Convert the System
