@@ -15,7 +15,7 @@ layout: default
 
   {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
 
-  <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}">
+  <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" style="width:auto; max-width:100%; max-height:350px; height:auto; object-fit:contain;">
 
   {{ content }}
 
