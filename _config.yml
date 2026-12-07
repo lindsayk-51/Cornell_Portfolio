@@ -35,6 +35,11 @@ markdown: kramdown
 kramdown:
   input: GFM
 
+#Allow math equations to be typed onto pages
+markdown: kramdown
+kramdown:
+  math_engine: mathjax
+
 # Plugins (previously gems:)
 plugins:
   - jekyll-feed
