@@ -83,5 +83,21 @@ $$COP_r = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.5}{1.98} = 3.29$$
 ##### Condenser Heat-Rejection Rate
 $$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.5 + 1.98 = 8.48 kW$$
 
-##### Compressor-Inlet-Volume-Flow
-$$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}{s} = 11.66 \frac{m^2}{s}$$
+##### Compressor Inlet Volume Flow
+$$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}{s} = 11.66 \frac{m^3}{s}$$
+
+# Summary Table and Comparisons
+
+| Quantity| R-134a Result | R-1233yf Result | Numerical Difference | Percentage Difference|
+|---------|---------------|-----------------|----------------------|----------------------|
+| Evaporator pressure (bar absolute) | 3.626 | 3.73 | 0.104 increase | 2.86%|
+| Condenser pressure (bar absolute) | 13.189 | 13.02 | 0.169 decrease | 1.29%
+| Refrigeration effect ($$\frac{\text{kJ}}{\text{kg}}$$) | 129.20 | 96.67 | 32.53 decrease | 28.8%|
+| Refrigerant mass flow rate ($$\frac{\text{kg}}{\text{s}}$$) | 0.05031 | 0.0672 | 0.0169 increase | 28.7%|
+| Compressor discharge enthalpy ($$\frac{\text{kJ}}{\text{kg}}$$) | 286.22 | 395.94 | 109.72 increase | 32.2%|
+| Compressor power (kW) | 1.79 | 1.98 | 0.19 increase | 10.1%|
+| Cooling COP | 3.63 | 3.29 | 0.34 decrease | 9.83%|
+| Condenser heat rejection (kW) | 8.29 | 8.48 | 0.19 increase | 2.27%|
+| Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | 13.5%|
+| Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | 4.21%|
+
