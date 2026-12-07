@@ -9,10 +9,31 @@ imagealt: Image of the Cornell University logo
 # Objective
 An automobile air-conditioning system is to be redesigned to use R-1234yf instead of R-134a. The redesigned system must provide the same evaporator cooling capacity while operating at the same evaporator temperature. First, a complete R-134a baseline is specified. You will then use the supplied R-1234yf property tables to determine the operating conditions and performance of the replacement system. The purpose is to determine what changes when the refrigerant is changed, even though the required cooling service remains the same.
 
+# Schematic
+
+```mermaid
+block-beta
+  columns 5
+  space work["Compressor work input"] space space space 
+  space Comp["Compressor<br>η<sub>c</sub> = 0.75"] space Cond["Condenser<br>T<sub>3</sub> = 50°C"] rej["Heat rejected"]
+  space space space space space
+  abs["Heat absorbed"] Evap["Evaporator<br>T<sub>e</sub> = 5°C"] space Valve["Expansion valve<br>h<sub>4</sub> = h<sub>3</sub>"] space
+
+  Comp -- "2" --> Cond
+  Cond -- "3" --> Valve
+  Valve -- "4" --> Evap
+  Evap -- "1" --> Comp
+
+  classDef box fill:#fff,stroke:#000,stroke-width:1.5px,color:#000
+  classDef lbl fill:none,stroke:none,color:#000
+  class Comp,Cond,Evap,Valve box
+  class work,rej,abs lbl
+```
+<br>
 # Fixed Design Requirements
 - Evaporator cooling capacity ($\dot{Q}_e$) = 6.50 kW
-- Evaporator saturation temperature = 5 ◦C
-- Condenser saturation temperature = 50 ◦C
+- Evaporator saturation temperature = 5°C
+- Condenser saturation temperature = 50°C
 - Compressor inlet superheat = 0 K
 - Condenser outlet subcooling = 0 K
 - Compressor isentropic efficiency ($\eta_c$) = 0.75
@@ -36,7 +57,7 @@ An automobile air-conditioning system is to be redesigned to use R-1234yf instea
 - The pressure ratio for the compressor is $r_p = \frac{P_\text{condenser}}{P_\text{evaporator}} = \frac{13.02}{3.73} = 3.49$
     - The pressure ratio for the compressor with R-134a is 3.64, so there is a 0.15 or a 4.21% difference
 
-## R-1234yf State Table
+## R-1234yf State Table Summary
 
 |State|Pressure| Temperature or Phase Description|Enthalpy| Entropy, Specific Volume, or Quality if Required
 |:----|:-------|:--------------------------------|:-------|:----------------------|:------------------------------|:---------------------|
@@ -47,9 +68,11 @@ An automobile air-conditioning system is to be redesigned to use R-1234yf instea
 |State 4: Expansion Valve Output| 3.73 bar | Saturated liquid | $\text{h}_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$| x = 0.396|
 
 ## R-1234yf State Table Calculations
+For data that was not pulled directly from the provided R-1234yf tables
 
 ##### State 1 
-Directly pulled from saturated vapor columns of supplied tables in the T = 5°C row
+All information pulled directly from saturated vapor columns of supplied tables at T = 5°C
+
 ##### State 2s
 $\text{s}_\text{2s} = s_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$ <br>
 Using the given tables at P = 13.02 bar and T = 50°C: $$\text{s}_\text{f} = 1.2312 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$$, $$\text{s}_\text{g} = 1.6092 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$$, 
@@ -62,7 +85,7 @@ $$\eta_c = \frac{\text{h}_\text{2s} - h_1}{h_2 - h_1} $$ <br>
 $$h_2 = \frac{\text{h}_\text{2s} - h_1}{\eta_c} + h_1 = \frac{388.59 - 366.52}{0.75} + 366.52 = 395.94 \frac{\text{kJ}}{\text{kg}}$$
 
 ##### State 3
-Directly pulled from the saturated liquid columns of the supplied tables in the T = 50°C row
+All information pulled directly from the saturated liquid columns of the supplied tables at T = 50°C
 
 ##### State 4
 $$h_3 = h_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$$ <br>
@@ -74,19 +97,19 @@ $$x = \frac{h_4 - h_f}{h_g - h_f} = \frac{269.85 - 206.51}{366.52 - 206.51} = 0.
 $$q_e = h_1 - h_4 = 366.52 - 269.85 = 96.67 \frac{\text{kJ}}{\text{kg}}$$<br>
 $$\dot{m} = \frac{\dot{Q}_e}{q_e} = \frac{6.5}{96.67} = 0.0672 \frac{\text{kg}}{\text{s}}$$
 
-##### Compressor-Power
+##### Compressor Power
 $$\dot{W}_c = \dot{m}(h_2 - h_1) = 0.0672(395.94 - 366.52) = 1.98 kW$$
 
 ##### Cooling Coefficient of Performance (COP)
 $$COP_r = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.5}{1.98} = 3.29$$
 
-##### Condenser Heat-Rejection Rate
+##### Condenser Heat Rejection Rate
 $$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.5 + 1.98 = 8.48 kW$$
 
 ##### Compressor Inlet Volume Flow
 $$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}{s} = 11.66 \frac{m^3}{s}$$
 
-# Summary Table and Comparisons
+# Summary Table and Numerical Comparisons
 
 | Quantity| R-134a Result | R-1233yf Result | Numerical Difference | Percentage Difference|
 |---------|---------------|-----------------|----------------------|----------------------|
@@ -101,3 +124,4 @@ $$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}
 | Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | 13.5%|
 | Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | 4.21%|
 
+# Changes Required to Convert the System
