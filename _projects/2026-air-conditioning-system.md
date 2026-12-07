@@ -10,13 +10,22 @@ imagealt: Image of the Cornell University logo
 An automobile air-conditioning system is to be redesigned to use R-1234yf instead of R-134a. The redesigned system must provide the same evaporator cooling capacity while operating at the same evaporator temperature. First, a complete R-134a baseline is specified. You will then use the supplied R-1234yf property tables to determine the operating conditions and performance of the replacement system. The purpose is to determine what changes when the refrigerant is changed, even though the required cooling service remains the same.
 
 # Fixed Design Requirements
-Add these
+- Evaporator cooling capacity ($\dot{Q}_e$) = 6.50 kW
+- Evaporator saturation temperature = 5 ◦C
+- Condenser saturation temperature = 50 ◦C
+- Compressor inlet superheat = 0 K
+- Condenser outlet subcooling = 0 K
+- Compressor isentropic efficiency ($\eta_c$) = 0.75
+- Expansion valve is isenthalpic
 
 # Assumptions
-Add these
-
-# Important Data from Given Tables
-Add these
+- Steady-state operation.
+- Negligible pressure losses in the evaporator, condenser, and connecting lines.
+- Saturated vapor enters the compressor (zero suction superheat).
+- Saturated liquid leaves the condenser (zero liquid subcooling).
+- The expansion valve is isenthalpic: h4 = h3.
+- Compressor isentropic efficiency is 75% for both refrigerants.
+- Changes in kinetic and potential energy are negligible.
 
 
 # My Calculations
@@ -35,7 +44,7 @@ Add these
 |State 2s: Ideal Compressor Output| 13.02 bar| Saturated liquid| $\text{h}_\text{2s} = 388.59 \frac{\text{kJ}}{\text{kg}}$ | $\text{s}_1 = 1.5987 \frac{\text{kJ}}{\text{kg} \cdot \text{K}}$|
 |State 2: Actual Compressor Output| 13.02 bar| Saturated liquid | $\text{h}_2 = 395.94 \frac{\text{kJ}}{\text{kg}}$
 |State 3: Condenser Output| 13.02 bar | T = 5°C |  $\text{h}_3 = 269.85 \frac{\text{kJ}}{\text{kg}}$| 
-|State 4: Expansion Valve Output| 3.73 bar | Saturated liquid | $\text{h}_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$| 0.396|
+|State 4: Expansion Valve Output| 3.73 bar | Saturated liquid | $\text{h}_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$| x = 0.396|
 
 ## R-1234yf State Table Calculations
 
@@ -49,8 +58,8 @@ $$x = \frac{\text{s}_\text{2s} - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092
 $$\text{h}_\text{2s} = h_f + x(h_g - h_f) = 269.85 + 0.972(391.98 - 269.85) = 388.59 \frac{\text{kJ}}{\text{kg}}$$
 
 ##### State 2
-$$\eta = \frac{\text{h}_\text{2s} - h_1}{h_2 - h_1} $$ <br>
-$$h_2 = \frac{\text{h}_\text{2s} - h_1}{\eta} + h_1 = \frac{388.59 - 366.52}{0.75} + 366.52 = 395.94 \frac{\text{kJ}}{\text{kg}}$$
+$$\eta_c = \frac{\text{h}_\text{2s} - h_1}{h_2 - h_1} $$ <br>
+$$h_2 = \frac{\text{h}_\text{2s} - h_1}{\eta_c} + h_1 = \frac{388.59 - 366.52}{0.75} + 366.52 = 395.94 \frac{\text{kJ}}{\text{kg}}$$
 
 ##### State 3
 Directly pulled from the saturated liquid columns of the supplied tables in the T = 50°C row
@@ -60,3 +69,19 @@ $$h_3 = h_4 = 269.85 \frac{\text{kJ}}{\text{kg}}$$ <br>
 Using the given tables at P = 3.73 bar and T= 5°C: $$\text{h}_\text{f} = 206.51 \frac{\text{kJ}}{\text{kg}}$$, and $$\text{h}_\text{g} = 366.52 \frac{\text{kJ}}{\text{kg}}$$ <br>
 $$x = \frac{h_4 - h_f}{h_g - h_f} = \frac{269.85 - 206.51}{366.52 - 206.51} = 0.396$$ <br>
 
+## Additional R-1234yf Calculations
+##### Mass-flow rate
+$$q_e = h_1 - h_4 = 366.52 - 269.85 = 96.67 \frac{\text{kJ}}{\text{kg}}$$<br>
+$$\dot{m} = \frac{\dot{Q}_e}{q_e} = \frac{6.5}{96.67} = 0.0672 \frac{\text{kg}}{\text{s}}$$
+
+##### Compressor-Power
+$$\dot{W}_c = \dot{m}(h_2 - h_1) = 0.0672(395.94 - 366.52) = 1.98 kW$$
+
+##### Cooling Coefficient of Performance (COP)
+$$COP_r = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.5}{1.98} = 3.29$$
+
+##### Condenser Heat-Rejection Rate
+$$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.5 + 1.98 = 8.48 kW$$
+
+##### Compressor-Inlet-Volume-Flow
+$$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^2}{s} = 11.66 \frac{m^2}{s}$$
