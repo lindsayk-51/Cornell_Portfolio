@@ -111,18 +111,18 @@ $$\dot{V}_1 = \dot{m} \cdot \dot{v}_1 = 0.0672 \cdot 0.0482 = 0.00324 \frac{m^3}
 
 # Summary Table and Numerical Comparisons
 
-| Quantity| R-134a Result | R-1234yf Result | Numerical Difference | Percentage Difference|
-|---------|---------------|-----------------|----------------------|----------------------|
-| Evaporator pressure (bar absolute) | 3.626 | 3.73 | 0.104 increase | 2.83%|
-| Condenser pressure (bar absolute) | 13.189 | 13.02 | 0.169 decrease | 1.29%
-| Refrigeration effect ($$\frac{\text{kJ}}{\text{kg}}$$) | 129.20 | 96.67 | 32.53 decrease | 28.8%|
-| Refrigerant mass flow rate ($$\frac{\text{kg}}{\text{s}}$$) | 0.05031 | 0.0672 | 0.0169 increase | 28.7%|
-| Compressor discharge enthalpy ($$\frac{\text{kJ}}{\text{kg}}$$) | 286.22 | 395.94 | 109.72 increase | 32.2%|
-| Compressor power (kW) | 1.79 | 1.98 | 0.19 increase | 10.1%|
-| Cooling COP | 3.63 | 3.29 | 0.34 decrease | 9.83%|
-| Condenser heat rejection (kW) | 8.29 | 8.48 | 0.19 increase | 2.27%|
-| Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | 13.5%|
-| Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | 4.21%|
+| Quantity| R-134a Result | R-1234yf Result | Numerical Difference | Percent Difference $$\frac{\text{R-134a}-\text{R-1234yf}}{\frac{\text{R-134a}+\text{R-1234yf}}{2}} \cdot 100$$| Percent Change   $$\frac{\text{1234yf} - \text{R-134a}}{\text{R-134a}} \cdot 100$$|
+|---------|---------------|-----------------|----------------------|----------------------|-----|
+| Evaporator pressure (bar absolute) | 3.626 | 3.73 | 0.104 increase | 2.83%| +2.87%|
+| Condenser pressure (bar absolute) | 13.189 | 13.02 | 0.169 decrease | 1.29% | -1.28% |
+| Refrigeration effect ($$\frac{\text{kJ}}{\text{kg}}$$) | 129.20 | 96.67 | 32.53 decrease | 28.8%| -25.2%|
+| Refrigerant mass flow rate ($$\frac{\text{kg}}{\text{s}}$$) | 0.05031 | 0.0672 | 0.0169 increase | 28.7%| +33.6%| 
+| Compressor discharge enthalpy ($$\frac{\text{kJ}}{\text{kg}}$$) | 286.22 | 395.94 | 109.72 increase | 32.2%| +38.3%|
+| Compressor power (kW) | 1.79 | 1.98 | 0.19 increase | 10.1%| +10.6%|
+| Cooling COP | 3.63 | 3.29 | 0.34 decrease | 9.83%| -9.37%|
+| Condenser heat rejection (kW) | 8.29 | 8.48 | 0.19 increase | 2.27%| +2.29%|
+| Compressor inlet volume flow ($$\frac{m^3}{\text{h}}$$) | 10.19 | 11.66 | 1.47 increase | 13.5%| +14.5%|
+| Compressor pressure ratio | 3.64 | 3.49 | 0.15 decrease | 4.21%| -4.12%|
 
 ##### Compressor Displacement Change to Keep Same Cooling Capacity
 Assuming compressor speed and volumetric efficiency remain unchanged:<br>
@@ -131,4 +131,4 @@ The ratio between the refrigerants is $$\frac{V_{d, yf}}{V_{d,134a}} = \frac{\do
 So the compressor displacement must increase by a factor of 1.14 to keep the same cooling capacity
 
 # Changes Required to Convert the System
-When the refrigerant is changed, the cycle must pump a 28.7% greater mass flow rate at a 13.5% higher inlet volume flow while operating under a similar pressure ratio (4.21% difference). To do this, the compressor must be swapped for one able to push the higher mass flow rate through while decreasing the pressure properly. The R-1234yf compressor takes 0.19 more kilowatts than the R-134a compressor, so the power source for the system will need to be increased. Additionally, an expansion valve with a larger flow area will be required to take in the higher mass flow rate. Lastly, R-1234yf is mildly flammable while R-134a is not flammable, so any component that is not fire resistant must be swapped to ensure safety. 
+When the refrigerant is changed, the cycle must pump a 33.6% greater mass flow rate at a 14.5% higher inlet volume flow while operating under a similar pressure ratio (4.12% decrease). To do this, the compressor must be swapped for one able to push the higher mass flow rate through while decreasing the pressure properly. The R-1234yf compressor takes 0.19 more kilowatts than the R-134a compressor, so the power source for the system will need to be increased. Additionally, an expansion valve with a larger flow area will be required to take in the higher mass flow rate. Lastly, R-1234yf is mildly flammable while R-134a is not flammable, so any component that is not fire resistant must be swapped to ensure safety. 
